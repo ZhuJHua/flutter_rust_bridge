@@ -18,7 +18,10 @@ dev_dependencies:
   # Temporarily remove before https://github.com/kevmoo/build_cli/issues/168 is fixed
   # build_cli: ^2.2.4
   build_runner: ^2.2.0
-  ffigen: ^20.1.1
+  # only used to regenerate `lib/src/ffigen_generated`, whose output differs between
+  # ffigen majors, thus pinned instead of ranged. Users are not affected, since
+  # `FFIGEN_REQUIREMENT` is what applies to them.
+  ffigen: ^21.0.0
   flutter_lints: ^3.0.1
   test: ^1.16.8
   mocktail: ^1.0.1

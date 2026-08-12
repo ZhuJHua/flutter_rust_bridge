@@ -175,6 +175,13 @@ fn parse_config(args: &FfigenToFileArgs) -> FfigenCommandConfig {
         // `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/stdlib.h:239:6: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified) [Nullability Issue]`
         // Indeed, we have our own sanity checks to detect errors.
         ignore_source_errors: true,
+        // We have always relied on how ffigen sizes C enums, so its warning about that being
+        // implementation-defined is only noise.
+        silence_enum_warning: true,
+        // ffigen 21 always sorts the output, while ffigen 20 keeps the order of the header.
+        // Thus we explicitly ask for sorting, such that the generated code does not depend on
+        // which ffigen version happens to be installed.
+        sort: true,
     }
 }
 
@@ -192,6 +199,8 @@ pub(crate) struct FfigenCommandConfig {
     pub compiler_opts: Vec<String>,
     pub functions: FfigenCommandConfigFunctions,
     pub ignore_source_errors: bool,
+    pub silence_enum_warning: bool,
+    pub sort: bool,
 }
 
 #[derive(Default, Clone, Serialize, Deserialize)]

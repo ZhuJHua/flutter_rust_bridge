@@ -5,7 +5,10 @@ use lazy_static::lazy_static;
 use std::path::Path;
 
 lazy_static! {
-    pub(crate) static ref FFIGEN_REQUIREMENT: VersionReq = VersionReq::parse(">= 8.0.0").unwrap();
+    /// The lower bound is what `flutter create` pins for its `package_ffi`/`plugin_ffi`
+    /// templates. The upper bound matches the pubspecs that we generate, since a new ffigen
+    /// major may again change its output in a way that we have to handle explicitly.
+    pub(crate) static ref FFIGEN_REQUIREMENT: VersionReq = VersionReq::parse(">=20.1.1, <22.0.0").unwrap();
 }
 
 pub fn ensure_tools_available(

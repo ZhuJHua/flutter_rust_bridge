@@ -54,14 +54,6 @@ impl std::fmt::Display for MirIdent {
 fn convert_rust_to_c_style(raw: &str) -> String {
     let mut ans = strip_prefix_rhash(raw).to_owned();
 
-    // match behavior of ffigen
-    if &ans == "async" {
-        "async1".clone_into(&mut ans);
-    }
-    if &ans == "interface" {
-        "interface1".clone_into(&mut ans);
-    }
-
     // match behavior of cbindgen
     cbindgen_keywords::escape(&mut ans);
 

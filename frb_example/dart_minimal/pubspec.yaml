@@ -18,5 +18,5 @@ dev_dependencies:
   test: ^1.21.4
   freezed: ^3.0.6
   build_runner: ^2.4.4
-  ffigen: ^20.1.1
+  ffigen: ">=20.1.1 <22.0.0"
   json_serializable: ^6.9.0
